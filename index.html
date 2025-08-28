@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Loja Celulares & Peças</title>
+  <style>
+    /* Reset e estilo básico */
+   /* ===== ESTILO GERAL ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+  color: #222;
+}
+
+/* ===== CABEÇALHO E BANNER ===== */
+header {
+  width: 100%;
+}
+
+.banner {
+  position: relative;
+}
+
+.banner img {
+  width: 100%;
+  max-height: 450px; /* altura máxima */
+  display: block;
+}
+
+.instagram-link {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.8);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+}
+
+.instagram-link img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== BUSCA E FILTROS ===== */
+.filtros {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0 25px 0;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0 20px;
+}
+.filtros input[type=text] {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.filtros select, .filtros button {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: white;
+  transition: background 0.3s ease;
+}
+.filtros select:hover, .filtros button:hover {
+  background: #2f6ee1;
+  color: white;
+  border-color: #2f6ee1;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.container {
+  display: flex;
+  gap: 30px;
+  padding: 0 20px;
+}
+
+/* ===== PRODUTOS ===== */
+.produtos {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(210px,1fr));
+  gap: 18px;
+}
+.produto {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 0 8px rgb(0 0 0 / 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.produto img {
+  width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background: #eee;
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: #555;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.produto .nome {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.produto .categoria {
+  font-size: 0.8rem;
+  color: #777;
+  margin-bottom: 5px;
+}
+.produto .marca {
+  font-size: 0.85rem;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.produto .preco {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.produto button {
+  padding: 7px 15px;
+  border: none;
+  background-color: #2f6ee1;
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+.produto button:hover {
+  background-color: #254bb5;
+}
+
+/* ===== PAINEL LATERAL ===== */
+.painel-lateral {
+  flex: 1;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: fit-content;
+}
+.painel-lateral h3 {
+  margin-bottom: 10px;
+  font-weight: 700;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+.painel-lateral label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+}
+.painel-lateral select, .painel-lateral button {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: white;
+  transition: background 0.3s ease;
+}
+.painel-lateral select:hover, .painel-lateral button:hover {
+  background: #2f6ee1;
+  color: white;
+  border-color: #2f6ee1;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+.finalizar-btn {
+  background-color: #2f6ee1;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+.finalizar-btn:hover {
+  background-color: #254bb5;
+}
+
+/* ===== TEXTO DE BUSCA RÁPIDA ===== */
+.busca-rapida {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* ===== MODAL DESCRIÇÃO ===== */
+#modalDescricao {
+  margin-top: 15px;
+  color: #555;
+  line-height: 1.3;
+}
+@media (max-width: 480px) {
+  .modal {
+    width: 95%;
+    height: auto;
+    top: 5%;
+    left: 2.5%;
+    right: 2.5%;
+    padding: 15px;
+    font-size: 14px;
+    overflow-y: auto;
+  }
+
+  #fecharModal {
+    font-size: 16px;
+    margin-top: 15px;
+  }
+
+  .modal-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+}
+  </style>
+</head>
+<body>
+<header>
+  <div class="banner">
+    <img src="Teach-Master.jpeg" alt="banner"/>
+    <a class="instagram-link" href="https://instagram.com/techmasterling" target="_blank">
+      <img src="ph.webp" alt="Instagram">
+      @Instagram da loja
+    </a>
+  </div>
+</header>
+
+</header>
+
+<div class="filtros">
+  <input type="text" id="searchInput" placeholder="Procure por modelo, acessorios ou marca" />
+</div>
+
+<div class="container">
+  <div class="produtos" id="produtos">
+    <!-- Produtos serão renderizados aqui -->
+  </div>
+  
+  <aside class="painel-lateral">
+    <label for="categoriaSelect">Filtrar categoria</label>
+    <select id="categoriaSelect">
+      <option value="todas">Todas as categorias</option>
+      <option value="celular">Celulares</option>
+      <option value="peça">Acessorios</option>
+    </select>
+
+    <label for="marcaSelect">Filtrar marca</label>
+    <select id="marcaSelect">
+      <option value="todas">Todas as marcas</option>
+      <option value="Xiaomi">Xiaomi</option>
+      <option value="Samsung">Samsung</option>
+      <option value="Motorola">Motorola</option>
+      <option value="iPhone">iPhone</option>
+      <option value="Poco">Poco</option>
+      <option value="Realme">Realme</option>
+    </select>
+    
+    <button class="finalizar-btn">Finalizar compra</button>
+    
+    <div class="total">
+      <span>Total:</span>
+      <span id="totalCompra">R$ 0,00</span>
+    </div>
+    
+    <div class="busca-rapida">
+      Clique em um item para adicionar ao carrinho.
+    </div>
+  </aside>
+</div>
+
+<script>
+  // Agora com campo brand para cada produto
+  const products = [
+  // iPhones
+  {
+  id: 1,
+  name: 'iPhone 13 128GB Branco',
+  category: 'celular',
+  brand: 'iPhone',
+  price: 3890.00,
+  stock: 1,
+  img: 'iphone13-128.jpg ',
+  description: 'iPhone 13 Branco com chip A15 Bionic, 128GB, tela OLED Super Retina XDR de 6,1", câmera dupla de 12MP com modo Noite e vídeo 4K Dolby Vision, câmera frontal TrueDepth de 12MP com Face ID, 5G e bateria de longa duração de 3.240mAh.'
+
+},
+{
+  id: 2,
+  name: 'iPhone 14 128GB Vermelho',
+  category: 'celular',
+  brand: 'iPhone',
+  price: 4290.00,
+  img: 'iphone14.jpg',
+  description: 'Apple iPhone 14 na cor Vermelho com chip A15 Bionic para desempenho rápido e eficiente, 128GB de armazenamento interno, tela Super Retina XDR OLED de 6,1 polegadas com cores vibrantes, sistema de câmera dupla de 12MP com modo Noite e gravação em 4K Dolby Vision, câmera frontal TrueDepth de 12MP com Face ID, suporte a 5G, bateria de 3.279mAh com autonomia para o dia todo.'
+},
+{
+  id: 3,
+  name: 'iPhone 15 512GB Titânio azul',
+  category: 'celular',
+  brand: 'iPhone',
+  price: 6490.00,
+  img: 'iphone15.webp',
+  description: 'Apple iPhone 15 na cor Titânio azu com chip A16 Bionic para desempenho avançado, 512GB de armazenamento interno, tela Super Retina XDR OLED de 6,1 polegadas com cores vibrantes, sistema de câmera dupla de 12MP com modo Noite e gravação em 4K Dolby Vision, câmera frontal TrueDepth de 12MP com Face ID, suporte a 5G, bateria de 3.300mAh com autonomia para o dia todo.'
+},
+
+// Sansung
+{      
+   id: 4,
+  name: 'Samsung Galaxy A35 256GB Preto',
+  category: 'celular',
+  brand: 'Samsung',
+  price: 1999.00,
+  img: 'sansung1.webp',
+  description: 'Samsung Galaxy A35 na cor Preto com processador Exynos 1380 Octa-Core com suporte a 5G, 256GB de armazenamento interno expansível, 8GB de RAM, tela Super AMOLED de 6,6 polegadas Full HD+ com 120Hz e brilho de até 1.000 nits, câmera traseira tripla de 50MP + 8MP + 5MP com estabilização óptica, câmera frontal de 13MP, bateria de 5.000mAh com carregamento rápido de 25W, proteção IP67 contra água e poeira e leitor de digitais sob a tela.'
+ },
+ {
+  id: 105,
+  name: 'Samsung Galaxy A25e 128GB Azul',
+  category: 'celular',
+  brand: 'Samsung',
+  price: 1590.00,
+  img: 'sansung2.webp',
+  description: 'Samsung Galaxy A25e na cor Azul com processador Exynos Octa-Core eficiente, 128GB de armazenamento interno expansível via microSD, 6GB de RAM, tela Super AMOLED de 6,5 polegadas Full HD+ com 120Hz, câmera traseira tripla de 50MP + 8MP + 2MP com IA, câmera frontal de 13MP, bateria de 5.000mAh com carregamento rápido, suporte a 5G e leitor de digitais lateral.'
+},
+{   
+ id: 106,
+  name: 'Samsung Galaxy A15 128GB Preto',
+  category: 'celular',
+  brand: 'Samsung',
+  price: 1200.00,
+  img: 'sansung3.jpg',
+  description: 'Samsung Galaxy A15 na cor Preto com processador MediaTek Helio G99 Octa-Core, 128GB de armazenamento interno expansível, 4GB de RAM, tela Super AMOLED de 6,5 polegadas Full HD+ com taxa de atualização de 90Hz, câmera traseira tripla de 50MP + 5MP + 2MP, câmera frontal de 13MP, bateria de 5.000mAh com carregamento rápido, suporte a 4G e leitor de digitais lateral.'
+ },
+ // Motorola
+{  
+ id: 101,
+  name: 'Moto G04s 128GB Preto',
+  category: 'celular',
+  brand: 'Motorola',
+  price: 940.00,
+  img: 'motorola1.jpg',
+  description: 'Motorola Moto G04s na cor Preto com processador Octa-Core para desempenho equilibrado, 128GB de armazenamento interno com expansão via microSD, 4GB de RAM, tela IPS LCD de 6,6 polegadas HD+ com taxa de atualização de 90Hz, câmera traseira de 50MP para fotos detalhadas, câmera frontal de 5MP, bateria de 5.000mAh para longa duração, suporte a 4G e leitor de digitais lateral.'
+},
+{ 
+ id: 102,
+  name: 'Moto G35 128GB Azul',
+  category: 'celular',
+  brand: 'Motorola',
+  price: 1199.00,
+  img: 'motorola2.webp',
+  description: 'Motorola Moto G35 na cor Azul com processador Octa-Core Snapdragon, 128GB de armazenamento interno, 6GB de RAM para maior fluidez, tela IPS LCD de 6,5 polegadas Full HD+ com 90Hz, câmera traseira tripla de 50MP + 8MP + 2MP com IA, câmera frontal de 16MP, bateria de 5.000mAh com carregamento rápido, suporte a 4G e proteção contra respingos.'
+},
+{
+ id: 103,
+  name: 'Moto G54 256GB Verde',
+  category: 'celular',
+  brand: 'Motorola',
+  price: 1590.00,
+  img: 'motorola3.webp',
+  description: 'Motorola Moto G54 na cor Verde com processador MediaTek Dimensity 7020 Octa-Core com suporte a 5G, 256GB de armazenamento interno expansível, 8GB de RAM, tela IPS LCD de 6,5 polegadas Full HD+ com 120Hz para maior fluidez, câmera traseira dupla de 50MP com estabilização óptica + 2MP macro, câmera frontal de 16MP, bateria de 6.000mAh com carregamento TurboPower, som estéreo com Dolby Atmos e leitor de digitais lateral.'
+},
+
+
+  // Acessorios iPhone
+ {
+  id: 5,
+  name: 'Carregador iPhone Original',
+  category: 'peça',
+  brand: 'iPhone',
+  price: 149.00,
+  img: 'carregador1iphone.jpg',
+  description: 'Carregador original para iPhone com tecnologia de carregamento rápido. Compatível com modelos iPhone 8 em diante, garantindo carregamento eficiente e seguro. Cabo USB-C incluso, design compacto e portátil, ideal para uso em casa ou em viagens.'
+},
+
+
+  // Xiaomi Global
+
+{ 
+  id: 6,
+  name: 'Redmi A5 128GB 4Ram Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 875.00,
+  img: 'Redmi-A5-Black.webp',
+  description: 'Smartphone Xiaomi Redmi A5 com processador MediaTek Helio P22 eficiente para tarefas diárias, 128GB de armazenamento interno expansível via cartão microSD, 4GB de memória RAM para bom desempenho, câmera traseira dupla de 13MP + 2MP para fotos com efeito bokeh, câmera frontal de 5MP, bateria de 4000mAh que garante longa autonomia e tela HD+ de 6,5 polegadas para uma boa experiência visual.'
+},
+
+
+  
+ {
+  id: 7,
+  name: 'Redmi 13 128GB 6GB RAM Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 990.00,
+  img: 'redmi-13-black.jpg',
+  description: 'Smartphone Xiaomi Redmi 13 com processador MediaTek Dimensity 6080, 128GB de armazenamento interno expansível via cartão microSD, 6GB de memória RAM para excelente desempenho multitarefa, câmera traseira dupla de 50MP + 2MP para fotos nítidas e detalhadas, câmera frontal de 8MP para selfies claras, bateria de 5000mAh que proporciona longa duração e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para ótima experiência visual.'
+},
+
+
+
+
+  {
+  id: 8,
+  name: 'Redmi 13 128GB 6GB RAM Azul',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 990.00,
+  img: 'redmi-13-azul.jpg',
+  description: 'Smartphone Xiaomi Redmi 13 na cor azul, equipado com processador MediaTek Dimensity 6080 para desempenho eficiente, 128GB de armazenamento interno expansível via cartão microSD, 6GB de memória RAM para multitarefa fluida, câmera traseira dupla de 50MP + 2MP que captura fotos detalhadas e vibrantes, câmera frontal de 8MP para selfies de alta qualidade, bateria potente de 5000mAh que garante longa duração e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para excelente visualização.'
+},
+
+ {
+  id: 9,
+  name: 'Redmi 13 128GB 6GB RAM Dourado',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1000.00,
+  img: 'redmi-13-dourado.webp',
+  description: 'Smartphone Xiaomi Redmi 13 na cor dourado, equipado com processador MediaTek Dimensity 6080 para alto desempenho, 128GB de armazenamento interno expansível via cartão microSD, 6GB de memória RAM para multitarefa eficiente, câmera traseira dupla de 50MP + 2MP para fotos detalhadas, câmera frontal de 8MP para selfies nítidas, bateria de 5000mAh que garante longa duração e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para excelente experiência visual.'
+},
+
+
+ {
+  id: 10,
+  name: 'Redmi 13 256GB 8GB RAM Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1060.00,
+  img: 'redmi13-preto.webp',
+  description: 'Smartphone Xiaomi Redmi 13 na cor preta, com processador MediaTek Dimensity 6080, 256GB de armazenamento interno expansível via cartão microSD, 8GB de memória RAM para desempenho superior em multitarefa, câmera traseira dupla de 50MP + 2MP que captura fotos nítidas e detalhadas, câmera frontal de 8MP para selfies claras, bateria de 5000mAh para uso prolongado e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para ótima qualidade visual.'
+},
+
+
+  {
+  id: 11,
+  name: 'Redmi 13 256GB 8GB RAM Azul',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1060.00,
+  img: 'redmi-13-256-azul.webp',
+  description: 'Smartphone Xiaomi Redmi 13 com processador MediaTek Dimensity 6080, 256GB de armazenamento interno expansível via cartão microSD, 8GB de memória RAM para excelente desempenho multitarefa, câmera traseira dupla de 50MP + 2MP para fotos nítidas e detalhadas, câmera frontal de 8MP para selfies claras, bateria de 5000mAh que proporciona longa duração e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para ótima experiência visual.'
+},
+
+  {
+  id: 12,
+  name: 'Redmi 13 256GB 8GB RAM Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1060.00,
+  img: 'redmi13-preto.webp',
+  description: 'Smartphone Xiaomi Redmi 13 na cor preta, equipado com processador MediaTek Dimensity 6080, 256GB de armazenamento interno expansível via cartão microSD, 8GB de memória RAM para excelente desempenho multitarefa, câmera traseira dupla de 50MP + 2MP para fotos nítidas e detalhadas, câmera frontal de 8MP para selfies claras, bateria de 5000mAh para uso prolongado e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para ótima experiência visual.'
+},
+
+ {
+  id: 13,
+  name: 'Redmi 13X 256GB 8GB RAM Dourado',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1080.00,
+  img: 'redmi-13x-Dourado.webp',
+  description: 'Smartphone Xiaomi Redmi 13X na cor dourada, equipado com processador MediaTek Dimensity 6080, 256GB de armazenamento interno expansível via cartão microSD, 8GB de memória RAM para excelente desempenho multitarefa, câmera traseira dupla de 50MP + 2MP para fotos nítidas e detalhadas, câmera frontal de 8MP para selfies claras, bateria de 5000mAh para uso prolongado e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para ótima experiência visual.'
+},
+
+ {
+  id: 14,
+  name: 'Redmi 13X 256GB 8GB RAM Azul',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1080.00,
+  img: 'redmi-13x-azul.jpg',
+  description: 'Smartphone Xiaomi Redmi 13X na cor azul, equipado com processador MediaTek Dimensity 6080, 256GB de armazenamento interno expansível via cartão microSD, 8GB de memória RAM para excelente desempenho multitarefa, câmera traseira dupla de 50MP + 2MP para fotos nítidas e detalhadas, câmera frontal de 8MP para selfies claras, bateria de 5000mAh para uso prolongado e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para ótima experiência visual.'
+},
+
+  {
+  id: 15,
+  name: 'Redmi 14C 128GB 4GB RAM Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 870.00,
+  img: 'redmi-14-128.webp',
+  description: 'Smartphone Xiaomi Redmi 14C na cor preta, com 128GB de armazenamento interno, 4GB de memória RAM para desempenho eficiente, equipado com processador MediaTek Helio G85, câmera traseira dupla para fotos nítidas, bateria de longa duração e tela IPS LCD de 6,53 polegadas com resolução HD+ para ótima visualização.'
+},
+
+ {
+  id: 16,
+  name: 'Redmi 14C 256GB 8GB RAM Verde',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1290.00,
+  img: 'redmi-14-256-verde.webp',
+  description: 'Smartphone Xiaomi Redmi 14C na cor verde, com 256GB de armazenamento interno, 8GB de memória RAM para alta performance, processador MediaTek Helio G85, câmera traseira dupla para fotos detalhadas, bateria de longa duração e tela IPS LCD de 6,53 polegadas com resolução HD+ para uma ótima experiência visual.'
+},
+
+  {
+  id: 17,
+  name: 'Redmi 14C 256GB 8GB RAM Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1290.00,
+  img: 'redmi-14-256-preto.webp',
+  description: 'Smartphone Xiaomi Redmi 14C na cor preta, com 256GB de armazenamento interno, 8GB de memória RAM para multitarefa fluida, processador MediaTek Helio G85, câmera traseira dupla para fotos claras, bateria duradoura e tela IPS LCD de 6,53 polegadas com resolução HD+ para excelente qualidade de imagem.'
+},
+
+ {
+  id: 18,
+  name: 'Note 14 128GB 6GB RAM 4G Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1065.00,
+  img: 'redmi-14-128-6.webp',
+  stock: 1,
+  description: 'Xiaomi Note 14 Preto com 128GB de armazenamento e 6GB de RAM. Tela IPS LCD de 6,5" Full HD+ (2400x1080). Processador MediaTek Helio G88 octa-core. Câmera traseira dupla: 50MP principal + 2MP macro. Câmera frontal: 8MP. Bateria de 5000mAh com carregamento rápido de 18W. Conectividade 4G LTE para navegação estável.'
+},
+
+{
+  id: 19,
+  name: 'Note 14 128GB 6GB RAM 4G Verde',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1065.00,
+  img: 'redmi=14-6-verde.webp',
+  stock: 1,
+  description: 'Smartphone Xiaomi Note 14 na cor verde, com 128GB de armazenamento interno e 6GB de memória RAM, oferecendo desempenho rápido e eficiente. Equipado com conectividade 4G, processador octa-core, câmera traseira dupla para fotos nítidas, bateria de longa duração e tela IPS LCD de 6,5 polegadas com resolução Full HD+ para excelente qualidade de imagem.'
+},
+
+{ 
+   id: 20,
+  name: 'Note 14 256GB 8GB RAM 4G Azul',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1290.00,
+  img: '14-azul.png',
+  stock: 1,
+  description: 'Xiaomi Note 14 Azul com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,5" Full HD+ (2400x1080). Processador MediaTek Helio G88 octa-core. Câmera traseira dupla: 50MP principal + 2MP macro. Câmera frontal: 8MP. Bateria de 5000mAh com carregamento rápido de 18W. Conectividade 4G LTE.'
+},
+{   
+ id: 21,
+  name: 'Note 14S 256GB 8GB RAM 4G Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1285.00,
+  img: '14s-preto.jpg',
+  stock: 1,
+  description: 'Xiaomi Note 14S Preto com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,67" Full HD+ (2400x1080). Processador MediaTek Helio G96 octa-core. Câmera traseira dupla: 50MP principal + 8MP ultrawide. Câmera frontal: 13MP. Bateria de 5000mAh com carregamento rápido de 33W. Conectividade 4G LTE.'
+},
+
+  {
+  id: 22,
+  name: 'Note 14S 256GB 8GB RAM 4G Azul',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1500.00,
+  img: '14s-azul.jpg',
+  stock: 1,
+  description: 'Xiaomi Note 14S Azul com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,67" Full HD+ (2400x1080). Processador MediaTek Helio G96 octa-core. Câmera traseira dupla: 50MP principal + 8MP ultrawide. Câmera frontal: 13MP. Bateria de 5000mAh com carregamento rápido de 33W. Conectividade 4G LTE.'
+},
+  {
+  id: 23,
+  name: 'Note 14 Pro 256GB 8GB RAM 4G Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1680.00,
+  img: '14pro-preto.webp',
+  stock: 1,
+  description: 'Xiaomi Note 14 Pro Preto com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,67" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Helio G96 octa-core. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 13MP. Bateria de 5000mAh com carregamento rápido de 33W. Conectividade 4G LTE.'
+},
+
+ {
+  id: 24,
+  name: 'Note 14 Pro 256GB 8GB RAM 4G Azul',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1680.00,
+  img: '14pro-azul.webp',
+  stock: 1,
+  description: 'Xiaomi Note 14 Pro Azul com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,67" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Helio G96 octa-core. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 13MP. Bateria de 5000mAh com carregamento rápido de 33W. Conectividade 4G LTE.'
+},
+  {
+  id: 25,
+  name: 'Note 14 Pro 256GB 8GB RAM 5G Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1670.00,
+  img: 'pro-5g-preto.webp',
+  stock: 1,
+  description: 'Xiaomi Note 14 Pro 5G Preto com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,67" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Dimensity 6100+ octa-core para desempenho eficiente com conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 13MP. Bateria de 5000mAh com carregamento rápido de 33W.'
+},
+
+ {
+  id: 26,
+  name: 'Note 14 Pro 256GB 8GB RAM 5G Verde',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 1830.00,
+  img: '14-pro-5g-verde.jpg',
+  stock: 1,
+  description: 'Xiaomi Note 14 Pro 5G Verde com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,67" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Dimensity 6100+ octa-core para alta eficiência com conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 13MP. Bateria de 5000mAh com carregamento rápido de 33W.'
+},
+
+ {
+  id: 27,
+  name: 'Note 14 Pro 512GB 12GB RAM 4G Preto',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 2550.00,
+  img: '14-pro-preto-512.jpg',
+  stock: 1,
+  description: 'Xiaomi Note 14 Pro 4G Preto com 512GB de armazenamento e 12GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador MediaTek Helio G99 octa-core para desempenho rápido e estável. Conectividade 4G. Câmera traseira tripla: 108MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 16MP. Bateria de 5000mAh com carregamento rápido de 67W.'
+},
+
+  {
+  id: 28,
+  name: 'Note 14 Pro+ 512GB 12GB RAM 4G Roxo',
+  category: 'celular',
+  brand: 'Xiaomi',
+  price: 2600.00,
+  img: 'roxo.jpg',
+  stock: 1,
+  description: 'Xiaomi Note 14 Pro+ 4G Roxo com 512GB de armazenamento e 12GB de RAM. Tela AMOLED curva de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz e brilho de até 1800 nits. Processador MediaTek Dimensity 7050 octa-core para alto desempenho. Conectividade 4G. Câmera traseira tripla: 200MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 32MP. Bateria de 5000mAh com carregamento ultrarrápido de 120W.'
+},
+
+
+  // Poco (marca Xiaomi)
+  {
+  id: 29,
+  name: 'Poco C71 64GB 3GB RAM Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 650.00,
+  img: 'poco1.webp',
+  stock: 1,
+  description: 'Poco C71 Preto com 64GB de armazenamento e 3GB de RAM. Tela IPS LCD de 6,52" HD+ (1600x720) com taxa de atualização de 60Hz. Processador Unisoc T606 octa-core para uso diário com eficiência. Conectividade 4G. Câmera traseira dupla: 13MP principal + 2MP profundidade. Câmera frontal: 5MP. Bateria de 5000mAh com carregamento de 10W.'
+},
+
+ {
+  id: 30,
+  name: 'Poco C71 64GB 3GB RAM Dourado',
+  category: 'celular',
+  brand: 'Poco',
+  price: 650.00,
+  img: 'poco2.webp',
+  stock: 1,
+  description: 'Poco C71 Dourado com 64GB de armazenamento e 3GB de RAM. Tela IPS LCD de 6,52" HD+ (1600x720) com taxa de atualização de 60Hz. Processador Unisoc T606 octa-core para uso diário com eficiência. Conectividade 4G. Câmera traseira dupla: 13MP principal + 2MP profundidade. Câmera frontal: 5MP. Bateria de 5000mAh com carregamento de 10W.'
+},
+
+  {
+  id: 31,
+  name: 'Poco C71 64GB 3GB RAM Azul',
+  category: 'celular',
+  brand: 'Poco',
+  price: 650.00,
+  img: 'poco3.webp',
+  stock: 1,
+  description: 'Poco C71 Azul com 64GB de armazenamento e 3GB de RAM. Tela IPS LCD de 6,52" HD+ (1600x720) com taxa de atualização de 60Hz. Processador Unisoc T606 octa-core de 1.6GHz, ideal para tarefas diárias e navegação leve. Conectividade 4G. Câmera traseira dupla: 13MP principal + 2MP profundidade. Câmera frontal: 5MP. Bateria de 5000mAh com carregamento de 10W.'
+},
+
+  {
+  id: 32,
+  name: 'Poco C71 128GB 4GB RAM Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 850.00,
+  img: 'poco4.webp',
+  stock: 1,
+  description: 'Poco C71 Preto com 128GB de armazenamento e 4GB de RAM. Tela IPS LCD de 6,52" HD+ (1600x720) com taxa de atualização de 60Hz. Processador Unisoc T606 octa-core de 1.6GHz, ideal para uso diário e multitarefas leves. Conectividade 4G. Câmera traseira dupla: 13MP principal + 2MP profundidade. Câmera frontal: 5MP. Bateria de 5000mAh com carregamento de 10W.'
+},
+
+  {
+  id: 33,
+  name: 'Poco C71 128GB 4GB RAM Dourado',
+  category: 'celular',
+  brand: 'Poco',
+  price: 850.00,
+  img: 'poco5.jpeg',
+  stock: 1,
+  description: 'Poco C71 Dourado com 128GB de armazenamento e 4GB de RAM. Tela IPS LCD de 6,52" HD+ (1600x720) com taxa de atualização de 60Hz. Processador Unisoc T606 octa-core de 1.6GHz, ideal para uso diário e multitarefas leves. Conectividade 4G. Câmera traseira dupla: 13MP principal + 2MP profundidade. Câmera frontal: 5MP. Bateria de 5000mAh com carregamento de 10W.'
+},
+
+  {
+  id: 34,
+  name: 'Poco C75 128GB 6GB RAM Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 990.00,
+  img: 'poco5.jpg',
+  stock: 1,
+  description: 'Poco C75 Preto com 128GB de armazenamento e 6GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Helio G88 octa-core de 2.0GHz para desempenho eficiente em multitarefas e jogos leves. Conectividade 4G. Câmera traseira dupla: 50MP principal + 2MP profundidade. Câmera frontal: 8MP. Bateria de 5000mAh com carregamento de 18W.'
+},
+
+{
+  id: 35,
+  name: 'Poco C75 256GB 8GB RAM Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1060.00,
+  img: 'poco6.webp',
+  stock: 1,
+  description: 'Poco C75 Preto com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Helio G88 octa-core de 2.0GHz para desempenho eficiente em multitarefas e jogos leves. Conectividade 4G. Câmera traseira dupla: 50MP principal + 2MP profundidade. Câmera frontal: 8MP. Bateria de 5000mAh com carregamento de 18W.'
+},
+{
+  id: 36,
+  name: 'Poco C75 256GB 8GB RAM Verde',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1060.00,
+  img: 'poco7.webp',
+  stock: 1,
+  description: 'Poco C75 Verde com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 90Hz. Processador MediaTek Helio G88 octa-core de 2.0GHz para desempenho eficiente em multitarefas e jogos leves. Conectividade 4G. Câmera traseira dupla: 50MP principal + 2MP profundidade. Câmera frontal: 8MP. Bateria de 5000mAh com carregamento de 18W.'
+},
+
+  {
+  id: 37,
+  name: 'Poco M7 Pro 256GB 8GB RAM 5G Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1400.00,
+  img: 'poco8.webp',
+  stock: 1,
+  description: 'Poco M7 Pro Preto com 256GB de armazenamento e 8GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador MediaTek Dimensity 920 octa-core de alto desempenho. Conectividade 5G. Câmera traseira tripla: 64MP principal + 2MP macro + 2MP profundidade. Câmera frontal: 16MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 38,
+  name: 'Poco M7 Pro 256GB 12GB RAM 5G Verde',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1530.00,
+  img: 'poco9.jpg',
+  stock: 1,
+  description: 'Poco M7 Pro Verde com 256GB de armazenamento e 12GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador MediaTek Dimensity 920 octa-core de alto desempenho. Conectividade 5G. Câmera traseira tripla: 64MP principal + 2MP macro + 2MP profundidade. Câmera frontal: 16MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 39,
+  name: 'Poco M7 Pro 512GB 12GB RAM 5G Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1700.00,
+  img: 'poco14.webp',
+  stock: 1,
+  description: 'Poco M7 Pro Preto com 512GB de armazenamento e 12GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador MediaTek Dimensity 920 octa-core de alto desempenho. Conectividade 5G. Câmera traseira tripla: 64MP principal + 2MP macro + 2MP profundidade. Câmera frontal: 16MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 40,
+  name: 'Poco M7 Pro 512GB 12GB RAM 5G Verde',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1700.00,
+  img: 'poco11.webp',
+  stock: 1,
+  description: 'Poco M7 Pro Verde com 512GB de armazenamento e 12GB de RAM. Tela IPS LCD de 6,6" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador MediaTek Dimensity 920 octa-core de alto desempenho. Conectividade 5G. Câmera traseira tripla: 64MP principal + 2MP macro + 2MP profundidade. Câmera frontal: 16MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 41,
+  name: 'Poco X7 256GB 8GB RAM 5G Silver',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1690.00,
+  img: 'poco12.webp',
+  stock: 1,
+  description: 'Poco X7 Silver com 256GB de armazenamento e 8GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 778G octa-core para desempenho avançado em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 42,
+  name: 'Poco X7 256GB 8GB RAM 5G Verde',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1690.00,
+  img: 'poco13.jpg',
+  stock: 1,
+  description: 'Poco X7 Verde com 256GB de armazenamento e 8GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 778G octa-core para desempenho avançado em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 43,
+  name: 'Poco X7 512GB 12GB RAM Preto',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1670.00,
+  img: 'poco10.jpg',
+  stock: 1,
+  description: 'Poco X7 Preto com 512GB de armazenamento e 12GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 778G octa-core para alto desempenho em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 44,
+  name: 'Poco X7 512GB 12GB RAM Silver',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1900.00,
+  img: 'poco15.jpg',
+  stock: 1,
+  description: 'Poco X7 Silver com 512GB de armazenamento e 12GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 778G octa-core para alto desempenho em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  {
+  id: 45,
+  name: 'Poco X7 Pro 256GB 8GB RAM 5G Verde',
+  category: 'celular',
+  brand: 'Poco',
+  price: 2050.00,
+  img: 'poco16.webp',
+  stock: 1,
+  description: 'Poco X7 Pro Verde com 256GB de armazenamento e 8GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 870 octa-core para desempenho premium em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 108MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+  
+ {
+  id: 46,
+  name: 'Poco X7 Pro 256GB 12GB RAM 5G Amarelo',
+  category: 'celular',
+  brand: 'Poco',
+  price: 2300.00,
+  img: 'poco17.webp',
+  stock: 1,
+  description: 'Poco X7 Pro Amarelo com 256GB de armazenamento e 12GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 870 octa-core para desempenho premium em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 108MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+ {
+  id: 47,
+  name: 'Poco F7 Pro 512GB 12GB RAM 5G Azul',
+  category: 'celular',
+  brand: 'Poco',
+  price: 3500.00,
+  img: 'poco18.webp',
+  stock: 1,
+  description: 'Poco F7 Pro Azul com 512GB de armazenamento e 12GB de RAM. Tela AMOLED de 6,7" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 8+ Gen 1 octa-core para desempenho topo de linha em jogos e multitarefas pesadas. Conectividade 5G. Câmera traseira tripla: 108MP principal + 13MP ultrawide + 5MP macro. Câmera frontal: 32MP. Bateria de 5000mAh com carregamento ultrarrápido de 120W.'
+},
+
+{
+  id: 48,
+  name: 'Poco X7 512GB 12GB RAM Silver',
+  category: 'celular',
+  brand: 'Poco',
+  price: 1900.00,
+  img: 'poco18.webp',
+  stock: 1,
+  description: 'Poco X7 Silver com 512GB de armazenamento e 12GB de RAM. Tela AMOLED de 6,67" Full HD+ (2400x1080) com taxa de atualização de 120Hz. Processador Qualcomm Snapdragon 778G octa-core para alto desempenho em jogos e multitarefas. Conectividade 5G. Câmera traseira tripla: 64MP principal + 8MP ultrawide + 2MP macro. Câmera frontal: 20MP. Bateria de 5000mAh com carregamento de 33W.'
+},
+
+
+  // Realme
+{
+  id: 49,
+  name: 'Realme Note 50 64GB 3Ram Preto',
+  category: 'celular',
+  brand: 'Realme',
+  price: 800.00,
+  img: 'realme1.webp',
+  stock: 1,
+  description: 'Realme Note 50 Preto com 64GB de armazenamento interno e 3GB de RAM. Tela IPS LCD de 6,74" HD+ (1600x720) com taxa de atualização de 90Hz. Processador Unisoc T612 octa-core, oferecendo desempenho equilibrado para uso diário. Conectividade 4G. Câmera traseira dupla: 13MP principal + sensor auxiliar. Câmera frontal de 5MP para selfies e videochamadas. Bateria de 5000mAh com carregamento de 10W.'
+},
+  ]
+ let filteredProducts = [...products];
+  let carrinho = [];
+
+  // Renderizar os produtos na tela
+  function renderizarProdutos(lista) {
+    const container = document.getElementById('produtos');
+    container.innerHTML = '';
+
+    if(lista.length === 0){
+      container.innerHTML = '<p>Nenhum produto encontrado.</p>';
+      return;
+    }
+
+    lista.forEach(p => {
+      const div = document.createElement('div');
+      div.classList.add('produto');
+
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" title="${p.name}" data-id="${p.id}" />
+        <div class="nome">${p.name}</div>
+        <div class="categoria">${p.category}</div>
+        <div class="marca">${p.brand}</div>
+        <div class="preco">R$ ${p.price.toFixed(2).replace('.', ',')}</div>
+        <button data-id="${p.id}">Adicionar ao carrinho</button>
+      `;
+
+      // Clique na imagem para mostrar descrição em alert ou modal
+      div.querySelector('img').addEventListener('click', () => {
+        mostrarDetalhesProduto(p);
+      });
+
+      // Adicionar ao carrinho
+      div.querySelector('button').addEventListener('click', () => {
+        adicionarAoCarrinho(p.id);
+      });
+
+      container.appendChild(div);
+    });
+  }
+
+  // Mostrar detalhes do produto em modal simples
+  function mostrarDetalhesProduto(produto) {
+    const modalHtml = `
+      <div style="position: fixed; top:0; left:0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index: 9999;">
+        <div style="background:white; border-radius: 8px; padding: 20px; max-width: 400px; width: 90%; position: relative;">
+          <h2>${produto.name}</h2>
+          <img src="${produto.img}" alt="${produto.name}" style="width: 100%; border-radius: 6px; margin-bottom: 10px;" />
+          <p><strong>Categoria:</strong> ${produto.category}</p>
+          <p><strong>Marca:</strong> ${produto.brand}</p>
+          <p><strong>Preço:</strong> R$ ${produto.price.toFixed(2).replace('.', ',')}</p>
+          <p style="font-size:14px; font-weight:bold; color:red; margin-top:5px;">*IMAGEM MERAMENTE ILUSTRATIVA</p>
+          <p id="modalDescricao"><strong>Descrição:</strong> ${produto.description}</p>
+          <button id="fecharModal" style="margin-top: 10px; padding: 8px 12px; background: #2f6ee1; color:white; border:none; border-radius: 5px; cursor:pointer;">Fechar</button>
+        </div>
+      </div>
+    `;
+
+    const modalDiv = document.createElement('div');
+    modalDiv.innerHTML = modalHtml;
+    document.body.appendChild(modalDiv);
+
+    modalDiv.querySelector('#fecharModal').addEventListener('click', () => {
+      document.body.removeChild(modalDiv);
+    });
+  }
+
+  // Adicionar ao carrinho
+  function adicionarAoCarrinho(id) {
+    const produto = products.find(p => p.id === id);
+    if (!produto) return;
+
+    const itemNoCarrinho = carrinho.find(item => item.id === id);
+    if (itemNoCarrinho) {
+      itemNoCarrinho.quantidade++;
+    } else {
+      carrinho.push({...produto, quantidade: 1});
+    }
+    atualizarCarrinho();
+  }
+
+  // Atualizar o carrinho no painel lateral
+  function atualizarCarrinho() {
+    const totalElem = document.getElementById('totalCompra');
+    const total = carrinho.reduce((acc, item) => acc + item.price * item.quantidade, 0);
+
+    totalElem.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+  }
+
+  // Filtrar produtos
+  function filtrarProdutos() {
+    const categoria = document.getElementById('categoriaSelect').value;
+    const marca = document.getElementById('marcaSelect').value;
+    const busca = document.getElementById('searchInput').value.toLowerCase();
+
+    filteredProducts = products.filter(p => {
+      const categoriaMatch = categoria === 'todas' || p.category === categoria;
+      const marcaMatch = marca === 'todas' || p.brand === marca;
+      const buscaMatch = p.name.toLowerCase().includes(busca) || p.brand.toLowerCase().includes(busca);
+      return categoriaMatch && marcaMatch && buscaMatch;
+    });
+
+    renderizarProdutos(filteredProducts);
+  }
+
+  document.getElementById('categoriaSelect').addEventListener('change', filtrarProdutos);
+  document.getElementById('marcaSelect').addEventListener('change', filtrarProdutos);
+  document.getElementById('searchInput').addEventListener('input', filtrarProdutos);
+
+ document.querySelector('.finalizar-btn').addEventListener('click', () => {
+  if (carrinho.length === 0) {
+    alert('Seu carrinho está vazio no momento 🛒\n\nQue tal explorar nossos produtos incríveis e montar sua seleção perfeita?\nEstamos aqui pra te ajudar a encontrar o que combina com você!');
+
+    return;
+  }
+
+  let mensagem = "Olá! Gostaria de finalizar a compra dos seguintes produtos:\n\n";
+  let total = 0;
+
+  carrinho.forEach(item => {
+    mensagem += `• ${item.name} — R$${item.price.toFixed(2)} x${item.quantidade}\n`;
+    total += item.price * item.quantidade;
+  });
+
+  mensagem += `\nTotal: R$${total.toFixed(2)}\nForma de pagamento: Pix ou cartão\nFrete: A combinar`;
+
+  const numero ="5514996413326";
+  const link = `https://api.whatsapp.com/send?phone=5514996413326&text=Olá%20quero%20comprar%20Galaxy%20A25`;
+  console.log(link);
+  alert('Você será redirecionado para o WhatsApp para finalizar a compra!');
+  window.open(link, '_blank');
+
+  carrinho = [];
+  atualizarCarrinho();
+});
+
+  // Inicializa a renderização
+  renderizarProdutos(products);
+  atualizarCarrinho();
+
+</script>
+<script>
+ const products = [
+  {
+    id: 7,
+    name: 'Redmi A5 128GB 4Ram Preto',
+    category: 'celular',
+    brand: 'Xiaomi',
+    price: 625,
+    description: 'Smartphone Xiaomi Redmi A5 com 128GB de armazenamento, 4GB RAM, câmera traseira de 12MP e bateria duradoura.'
+  },
+  // outros produtos...
+];
+</script>
+  <footer style="background:#f1f1f1; padding:20px; display:flex; flex-wrap:wrap; justify-content:space-between; border-top:1px solid #ccc;">
+
+  <!-- Calcular Frete -->
+  <div style="flex:1; min-width:250px; margin:10px;">
+    <h3>Calcule seu Frete</h3>
+    <input type="text" id="cepRodape" placeholder="Digite seu CEP" style="width:100%; padding:5px; margin-bottom:10px; border:1px solid #aaa; border-radius:4px;">
+    <button id="btnFreteRodape" style="padding:5px 10px; background:#007bff; color:white; border:none; border-radius:4px; cursor:pointer;">Calcular</button>
+    <p id="resultadoFreteRodape" style="margin-top:10px; font-weight:bold;"></p>
+  </div>
+
+  <!-- Formas de Pagamento -->
+  <div style="flex:1; min-width:250px; margin:10px;">
+    <h3>Formas de Pagamento</h3>
+    <ul style="list-style:none; padding:0; margin-bottom:10px;">
+      <li>Cartão de Crédito</li>
+      <li>Boleto Bancário</li>
+      <li>Pix</li>
+      <li>Transferência Bancária</li>
+    </ul>
+    <button id="btnPagarPagSeguro" style="padding:10px 20px; background:#ffb300; color:white; border:none; border-radius:5px; cursor:pointer;">
+      Pagar com PagSeguro
+    </button>
+  </div>
+
+  <!-- Dados da Loja -->
+  <div style="flex:1; min-width:250px; margin:10px;">
+    <h3>Dados da Loja</h3>
+    <p>CNPJ: 62.251.358/0001-44</p>
+    <p><strong>WhatsApp: (14) 99848-1990</strong></p>
+    <p>&copy; obrigado por visitar meu site, Compre sempre!!!</p>
+  </div>
+</footer>
+<script>
+// Calcular frete simples por CEP + buscar endereço via BrasilAPI
+document.getElementById('btnFreteRodape').addEventListener('click', function () {
+  const cep = document.getElementById('cepRodape').value.replace(/\D/g, '');
+  const resultado = document.getElementById('resultadoFreteRodape');
+
+  if (cep.length !== 8) {
+    resultado.textContent = "Digite um CEP válido.";
+    return;
+  }
+
+  fetch(`https://brasilapi.com.br/api/cep/v1/${cep}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.errors) {
+        resultado.textContent = "CEP não encontrado.";
+        return;
+      }
+
+      const rua = data.street || "Rua não informada";
+      const bairro = data.neighborhood || "Bairro não informado";
+      const cidade = data.city || "Cidade não informada";
+      const estado = data.state;
+
+      const faixaCepPorEstado = [
+        { uf: "SP", nome: "São Paulo", frete: 20.00 },
+        { uf: "RJ", nome: "Rio de Janeiro", frete: 25.00 },
+        { uf: "ES", nome: "Espírito Santo", frete: 25.00 },
+        { uf: "MG", nome: "Minas Gerais", frete: 25.00 },
+        { uf: "BA", nome: "Bahia", frete: 35.00 },
+        { uf: "SE", nome: "Sergipe", frete: 35.00 },
+        { uf: "PE", nome: "Pernambuco", frete: 35.00 },
+        { uf: "AL", nome: "Alagoas", frete: 35.00 },
+        { uf: "PB", nome: "Paraíba", frete: 35.00 },
+        { uf: "RN", nome: "Rio Grande do Norte", frete: 35.00 },
+        { uf: "CE", nome: "Ceará", frete: 35.00 },
+        { uf: "PI", nome: "Piauí", frete: 35.00 },
+        { uf: "MA", nome: "Maranhão", frete: 35.00 },
+        { uf: "PA", nome: "Pará", frete: 35.00 },
+        { uf: "AP", nome: "Amapá", frete: 35.00 },
+        { uf: "AM", nome: "Amazonas", frete: 35.00 },
+        { uf: "RR", nome: "Roraima", frete: 35.00 },
+        { uf: "AC", nome: "Acre", frete: 35.00 },
+        { uf: "DF", nome: "Distrito Federal", frete: 30.00 },
+        { uf: "GO", nome: "Goiás", frete: 30.00 },
+        { uf: "RO", nome: "Rondônia", frete: 35.00 },
+        { uf: "TO", nome: "Tocantins", frete: 35.00 },
+        { uf: "MT", nome: "Mato Grosso", frete: 35.00 },
+        { uf: "MS", nome: "Mato Grosso do Sul", frete: 35.00 },
+        { uf: "PR", nome: "Paraná", frete: 25.00 },
+        { uf: "SC", nome: "Santa Catarina", frete: 25.00 },
+        { uf: "RS", nome: "Rio Grande do Sul", frete: 25.00 }
+      ];
+
+      const faixa = faixaCepPorEstado.find(f => f.uf === estado);
+
+      if (faixa) {
+        resultado.textContent = `📍 ${rua}, ${bairro}, ${cidade} - ${estado} — Frete para ${faixa.nome}: R$ ${faixa.frete.toFixed(2)}`;
+      } else {
+        resultado.textContent = "CEP fora da área de entrega.";
+      }
+    })
+    .catch(() => {
+      resultado.textContent = "Erro ao buscar o endereço.";
+    });
+});
+
+
+
+// Pagamento com PagSeguro
+document.getElementById("btnPagarPagSeguro").addEventListener("click", function () {
+  if (carrinho.length === 0) {
+    alert("Adicione produtos ao carrinho antes de pagar.");
+    return;
+  }
+
+  const form = document.createElement("form");
+  form.action = "https://pagseguro.uol.com.br/v2/checkout/payment.html";
+  form.method = "post";
+  form.target = "_blank";
+
+  // ✅ E-mail da sua conta PagSeguro
+  const emailInput = document.createElement("input");
+  emailInput.type = "hidden";
+  emailInput.name = "receiverEmail";
+  emailInput.value = "techmasterling@gmail.com";
+  form.appendChild(emailInput);
+
+  carrinho.forEach((item, i) => {
+    const id = document.createElement("input");
+    id.type = "hidden";
+    id.name = `itemId${i + 1}`;
+    id.value = item.id;
+
+    const descr = document.createElement("input");
+    descr.type = "hidden";
+    descr.name = `itemDescription${i + 1}`;
+    descr.value = item.name;
+
+    const quant = document.createElement("input");
+    quant.type = "hidden";
+    quant.name = `itemQuantity${i + 1}`;
+    quant.value = item.quantidade;
+
+    const valor = document.createElement("input");
+    valor.type = "hidden";
+    valor.name = `itemAmount${i + 1}`;
+    valor.value = item.price.toFixed(2).replace(",", ".");
+    form.appendChild(id);
+    form.appendChild(descr);
+    form.appendChild(quant);
+    form.appendChild(valor);
+  });
+
+  const moeda = document.createElement("input");
+  moeda.type = "hidden";
+  moeda.name = "currency";
+  moeda.value = "BRL";
+  form.appendChild(moeda);
+
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+});
+</script>
+</body>
+</html>
